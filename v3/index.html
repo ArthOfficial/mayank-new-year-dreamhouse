@@ -1162,6 +1162,52 @@ function celebrate() {
 }
 
 panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
+
+// Auto-play "Home" by Edward Sharpe & The Magnetic Zeros on cursor move / first interaction
+(function initBgMusic() {
+  const audio = document.createElement('audio');
+  audio.id = 'bgMusic';
+  audio.src = '/music/home.mp3';
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.45;
+  document.body.appendChild(audio);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'musicFab';
+  btn.textContent = '🎵 Home';
+  btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:120;border:2px solid #fff5f8;border-radius:99px;padding:8px 14px;background:#fff8f4eb;color:#765578;font:800 11px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 20px #65517d33;transition:transform .15s';
+  document.body.appendChild(btn);
+
+  let started = false;
+  let userPaused = false;
+  const sync = () => {
+    btn.textContent = (!audio.paused && !audio.muted) ? '🎵 Home · Playing' : '🔇 Home · Paused';
+  };
+  const evs = ['mousemove', 'pointermove', 'pointerdown', 'click', 'touchstart', 'keydown', 'wheel'];
+  const detach = () => evs.forEach((ev) => window.removeEventListener(ev, tryStart));
+  const tryStart = () => {
+    if (started || userPaused) return;
+    const p = audio.play();
+    if (p && p.then) {
+      p.then(() => { started = true; sync(); detach(); }).catch(() => { sync(); });
+    }
+  };
+  evs.forEach((ev) => window.addEventListener(ev, tryStart, { passive: true }));
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      userPaused = false;
+      audio.play().then(() => { started = true; sync(); detach(); }).catch(() => {});
+    } else {
+      userPaused = true;
+      audio.pause();
+      sync();
+    }
+  });
+  tryStart();
+})();
 </script>
 </body>
 </html>

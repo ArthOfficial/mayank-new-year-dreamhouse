@@ -121,4 +121,22 @@ function drawGame(){
 }
 function celebrate(){closePanel();for(let i=0;i<95;i++){let s=document.createElement('span');s.textContent=['💗','✨','🎆','⭐','🥂','🎉'][Math.floor(Math.random()*6)];s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${16+Math.random()*24}px;z-index:99;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 3s`;document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*180}px,${innerHeight+80}px) rotate(${Math.random()*700}deg)`;s.style.opacity=0});setTimeout(()=>s.remove(),4500)}}
 panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
+(function(){
+  const a=document.createElement('audio');a.id='bgMusic';a.src='/music/home.mp3';a.loop=true;a.preload='auto';a.volume=0.45;document.body.appendChild(a);
+  const b=document.createElement('button');b.type='button';b.id='musicFab';b.textContent='🎵 Home';
+  b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:120;border:2px solid #fff5f8;border-radius:99px;padding:8px 14px;background:#fff8f4eb;color:#765578;font:800 11px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 20px #65517d33;transition:transform .15s';
+  document.body.appendChild(b);
+  let started=false,muted=false;
+  const sync=()=>{b.textContent=(!a.paused&&!a.muted)?'🎵 Home · Playing':'🔇 Home · Paused'};
+  const tryPlay=()=>{
+    if(started||muted)return;
+    const p=a.play();
+    if(p&&p.then){p.then(()=>{started=true;sync();off()}).catch(()=>{sync()})}
+  };
+  const evs=['mousemove','pointermove','pointerdown','click','touchstart','keydown','wheel'];
+  const off=()=>evs.forEach(e=>window.removeEventListener(e,tryPlay));
+  evs.forEach(e=>window.addEventListener(e,tryPlay,{passive:true}));
+  b.addEventListener('click',e=>{e.stopPropagation();if(a.paused){muted=false;a.play().then(()=>{started=true;sync();off()}).catch(()=>{})}else{muted=true;a.pause();sync()}});
+  tryPlay();
+})();
 </script></body></html>
