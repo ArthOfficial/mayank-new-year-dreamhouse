@@ -2,10 +2,19 @@ import { get, put } from '@vercel/blob';
 
 const BLOB_PATH = 'queue/duo-lobby.json';
 const ALLOWED_AGENTS = new Set(['Jett', 'Omen', 'Phoenix', 'Sage', 'Reyna', 'Gekko']);
+const ALLOWED_PINGS = new Set([
+  '👋 Wave!',
+  '💗 Miss u!',
+  '🔥 Let’s go!',
+  '👀 Hop on!',
+  '☕ 5 mins!',
+  '🎉 Ready!',
+]);
 const TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const PING_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 // Local dev fallback only when BLOB_READ_WRITE_TOKEN is not configured
-let memoryFallback = { players: [], updatedAt: Date.now() };
+let memoryFallback = { players: [], pings: [], updatedAt: Date.now() };
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -30,26 +39,36 @@ function prunePlayers(players) {
     .slice(0, 50);
 }
 
+function prunePings(pings) {
+  const now = Date.now();
+  if (!Array.isArray(pings)) return [];
+  return pings
+    .filter((g) => g && typeof g.id === 'string' && typeof g.text === 'string' && now - (g.at || 0) < PING_TTL_MS)
+    .slice(-6);
+}
+
 async function readQueueState() {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     memoryFallback.players = prunePlayers(memoryFallback.players);
+    memoryFallback.pings = prunePings(memoryFallback.pings);
     return memoryFallback;
   }
 
   try {
     const result = await get(BLOB_PATH, { access: 'private', useCache: false });
     if (!result || result.statusCode !== 200 || !result.stream) {
-      return { players: [], updatedAt: Date.now() };
+      return { players: [], pings: [], updatedAt: Date.now() };
     }
     const text = await new Response(result.stream).text();
     const parsed = JSON.parse(text);
     return {
       players: prunePlayers(parsed.players),
+      pings: prunePings(parsed.pings),
       updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
     };
   } catch (err) {
     if (err && (err.name === 'BlobNotFoundError' || err.status === 404)) {
-      return { players: [], updatedAt: Date.now() };
+      return { players: [], pings: [], updatedAt: Date.now() };
     }
     console.error('[api/queue] Failed to read queue state from Blob:', err);
     throw err;
@@ -59,6 +78,7 @@ async function readQueueState() {
 async function writeQueueState(state) {
   const payload = {
     players: prunePlayers(state.players),
+    pings: prunePings(state.pings),
     updatedAt: Date.now(),
   };
 
@@ -88,6 +108,7 @@ function buildPublicPayload(state) {
     ok: true,
     storage: process.env.BLOB_READ_WRITE_TOKEN ? 'vercel-blob' : 'memory-dev',
     players,
+    pings: state.pings || [],
     count: players.length,
     readyCount,
     matchReady: players.length >= 2 && readyCount >= 2,
@@ -121,6 +142,26 @@ export async function POST(request) {
     const state = await readQueueState();
     const now = Date.now();
     const existingIdx = state.players.findIndex((p) => p.id === playerId);
+
+    if (action === 'ping') {
+      const name = sanitizeText(body.name, 24) || (existingIdx !== -1 ? state.players[existingIdx].name : '');
+      const text = sanitizeText(body.text, 24);
+      if (!name || !ALLOWED_PINGS.has(text)) {
+        return jsonResponse({ ok: false, error: 'Invalid ping' }, 400);
+      }
+      state.pings = [...(state.pings || []), {
+        id: 'g_' + now.toString(36) + Math.random().toString(36).slice(2, 6),
+        playerId,
+        name,
+        text,
+        at: now,
+      }].slice(-6);
+      if (existingIdx !== -1) {
+        state.players[existingIdx].lastSeenAt = now;
+      }
+      const saved = await writeQueueState(state);
+      return jsonResponse(buildPublicPayload(saved));
+    }
 
     if (action === 'leave') {
       if (existingIdx !== -1) {
