@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank's New Year Little World ✨ · V3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Pacifico&display=swap');
+:root{--ink:#51405f;--pink:#f5a9c9;--lilac:#cbb8f4;--cream:#fff8f0;--berry:#a95786}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 12% 8%,#fff0f6,transparent 25%),linear-gradient(145deg,#f7d3e5,#d9d0fa 58%,#b9d9ef);min-height:100vh}
+header{text-align:center;padding:26px 14px 14px}header small{font-size:10px;letter-spacing:3px;font-weight:800;color:#8b668c}h1{font:clamp(31px,5vw,52px) Pacifico,cursive;color:#a95786;margin:8px 0;text-shadow:0 3px white}header p{margin:0;font-size:13px}
+.wrap{max-width:1050px;margin:auto;padding:10px 16px 40px}.room{height:580px;position:relative;overflow:hidden;border:9px solid #fff5f7;border-radius:28px;background:linear-gradient(#20294c 0%,#514b78 48%,#b98eae 72%,#f0cad7 72%);box-shadow:0 25px 65px #65517d55;isolation:isolate}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#ffe7ac 1px,transparent 1.8px);background-size:47px 47px,83px 83px;background-position:0 0,22px 13px;opacity:.8}
+.moon{position:absolute;right:13%;top:48px;width:75px;height:75px;border-radius:50%;background:#fff1c6;box-shadow:0 0 35px #ffe9ad}
+.window{position:absolute;top:35px;left:8%;width:195px;height:225px;border:10px solid #fff0f6;border-radius:100px 100px 10px 10px;background:linear-gradient(#293b68,#b08bb2);box-shadow:0 8px 0 #b77e9e;overflow:hidden}.window:before,.window:after{content:"";position:absolute;background:#fff0f6}.window:before{width:8px;height:100%;left:50%}.window:after{height:8px;width:100%;top:56%}
+.firework{position:absolute;font-size:30px;animation:twinkle 2s infinite alternate}.f1{top:65px;left:26%}.f2{top:130px;left:53%;animation-delay:.7s}.f3{top:30px;right:30%;animation-delay:1s}
+.shelf{position:absolute;top:55px;right:7%;width:190px;height:15px;border-radius:8px;background:#d89ab8;box-shadow:0 7px #9e6a91}.shelf:before{content:"🧸  📚  🪩  🌷";position:absolute;bottom:14px;left:10px;font-size:26px;white-space:nowrap}
+.picture{position:absolute;top:100px;left:43%;width:100px;height:118px;border:8px solid #fff1f5;border-radius:10px;background:#f9dce9;display:grid;place-items:center;font-size:43px;transform:rotate(3deg);box-shadow:0 8px 0 #a36c91}
+.floor{position:absolute;bottom:0;height:34%;width:100%;background:repeating-linear-gradient(90deg,#f1cbd8 0 70px,#e8bdce 70px 73px)}
+.rug{position:absolute;bottom:18px;left:22%;width:58%;height:92px;border-radius:50%;background:#d7c3ef;box-shadow:inset 0 0 0 8px #f9e5f0}
+.bed{position:absolute;bottom:67px;left:7%;width:34%;height:145px;z-index:2}.head{position:absolute;inset:0 0 28px;border-radius:60px 60px 10px 10px;background:#b77ca5;border:8px solid #f8dbe8}.mattress{position:absolute;bottom:0;left:8px;right:-15px;height:90px;border-radius:20px;background:#fff4f5;box-shadow:0 10px #a96e96}.blanket{position:absolute;bottom:0;right:-10px;width:60%;height:62px;border-radius:18px;background:repeating-linear-gradient(45deg,#f4a8c7 0 12px,#ffdfeb 12px 24px)}.pillow{position:absolute;z-index:3;top:27px;left:26px;width:65px;height:48px;border-radius:16px;background:#d7c8f5}.pillow:after{content:"♡";font-size:35px;color:#ad83c5;position:absolute;left:15px}
+.wardrobe{position:absolute;right:7%;bottom:65px;width:205px;height:300px;z-index:5;cursor:pointer;filter:drop-shadow(0 12px 8px #4c345755);transition:.25s}.wardrobe:hover{transform:translateY(-4px)}.wardrobe-body{position:absolute;inset:0;border:9px solid #fff0f5;border-radius:12px;background:#bb7fa5;display:flex;padding:9px;gap:7px;box-shadow:inset 0 0 0 3px #e9b5ce}.door{flex:1;background:linear-gradient(90deg,#f7d1df,#e9b3cd);border:5px solid #fff0f5;border-radius:7px;transform-origin:left;transition:transform .8s;position:relative}.door:nth-child(2){transform-origin:right}.door:before{content:"✦";position:absolute;top:35%;left:35%;font-size:36px;color:white}.knob{position:absolute;right:7px;top:52%;width:10px;height:10px;border-radius:50%;background:#ffe7a8}.wardrobe.open .door:first-child{transform:perspective(500px) rotateY(-112deg)}.wardrobe.open .door:nth-child(2){transform:perspective(500px) rotateY(112deg)}.wardrobe-label{position:absolute;bottom:-28px;width:100%;text-align:center;font-size:11px;font-weight:800;color:#fff}
+.gift{position:absolute;bottom:68px;left:48%;font-size:48px;z-index:4;cursor:pointer;animation:bob 2s infinite}.plant{position:absolute;left:3%;bottom:65px;font-size:38px;z-index:2}.clock{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#ffffffdc;border:2px solid #ffe2ed;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px;z-index:2}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#865e7d;z-index:2}
+.panel{display:none;position:absolute;inset:0;z-index:20;background:#26213f99;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:14px}.panel.show{display:flex}.card{width:min(540px,100%);max-height:95%;overflow:auto;background:#fff8f4;border:7px solid #f4c7dc;border-radius:24px;padding:22px;text-align:center;box-shadow:0 20px 50px #17152f77;animation:pop .3s}.card h2{font:27px Pacifico,cursive;color:#aa5884;margin:0 0 8px}.card p{font-size:14px;line-height:1.65}.btn{border:0;border-radius:13px;padding:11px 17px;background:#f4c7dc;color:#744b68;font-weight:800;cursor:pointer;margin:5px;transition:.15s}.btn:hover{background:#eaa5c4;transform:translateY(-2px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-primary{background:linear-gradient(135deg,#d86b99,#a95786);color:#fff}.btn-primary:hover{background:linear-gradient(135deg,#c95c8b,#964774)}.btn-ready{background:#25865f;color:#fff}.btn-ready:hover{background:#1d6f4e}.btn-danger{background:#fbe3e8;color:#b8324a}.btn-danger:hover{background:#f5c8d2}.muted{font-size:11px!important;color:#987d92}.letter{font:16px/1.85 Georgia,serif!important;text-align:left;color:#604c60}.gamebox{background:linear-gradient(#293a67,#8c78a8 75%,#d8b3c9);border:5px solid white;border-radius:18px;overflow:hidden}.gamebox canvas{display:block;width:100%;height:auto;touch-action:manipulation}.gameinfo{font-size:12px!important}.feedback{min-height:20px;font-weight:800;color:#a95786}.valorant{position:absolute;left:47%;bottom:72px;z-index:4;width:90px;height:68px;border:3px solid #ffe5f1;border-radius:12px;background:linear-gradient(145deg,#27243f,#684c78);box-shadow:0 8px 18px #30213c66;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:25px;transform:rotate(-3deg);transition:.2s}.valorant:hover{transform:translateY(-5px) rotate(0)}.valorant:after{content:'DUO QUEUE';position:absolute;bottom:-17px;font-size:8px;letter-spacing:1.5px;font-weight:900;color:#fff;white-space:nowrap}.queue-pill{position:absolute;top:-10px;right:-10px;background:#25c27b;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:20px;border:2px solid #fff;box-shadow:0 3px 8px #00000033;display:none}.queue-pill.show{display:block}.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 12px}.hud span,.hud button{background:#ffffffc9;border:1px solid #fff;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:900;letter-spacing:1px;color:#765578;box-shadow:0 4px 12px #795c8830;font-family:inherit}.hud button{cursor:pointer;transition:.15s}.hud button:hover{background:#fff;transform:translateY(-1px)}.angry-rain{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.angry-rain span{position:absolute;top:-60px;font-size:30px;animation:angryFall 2.6s linear forwards}@keyframes angryFall{to{transform:translateY(115vh) rotate(540deg);opacity:.15}}.quizgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.month{border:1px solid #e9c4d8;background:#fff;border-radius:12px;padding:10px 4px;color:#805b78;font-weight:800;cursor:pointer}.month:hover,.month.selected{background:#f5d5e5;border-color:#c17fa5;transform:translateY(-2px)}.agentgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.agent{padding:10px 4px;border-radius:14px;border:2px solid #ead1e0;background:#fff;cursor:pointer;font-weight:900;color:#654b68;transition:.15s}.agent b{display:block;font-size:22px;margin-bottom:2px}.agent small{font-size:10px;font-weight:500;display:block}.agent.selected{border-color:#e35b78;background:#fff0f2;box-shadow:0 0 0 3px #e35b7822}.tinyline{font-size:10px!important;letter-spacing:1.5px;font-weight:900;color:#a45c86;text-transform:uppercase}
+
+/* V3 Name-First Entry Gate */
+.entry-gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 15%,#3c2a5ce6,#1b1736ee);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .3s ease}.entry-gate.hidden{opacity:0;pointer-events:none;display:none}
+.entry-card{width:min(440px,100%);background:#fff8f4;border:7px solid #f4c7dc;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 28px 70px #0f0c2499;animation:pop .35s}
+.entry-card h2{font:30px Pacifico,cursive;color:#aa5884;margin:4px 0 8px}
+.name-input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid #e7bed4;background:#fff;font:700 15px 'DM Sans',sans-serif;color:var(--ink);text-align:center;outline:none;transition:.15s;margin:12px 0 6px}
+.name-input:focus{border-color:#b85d8e;box-shadow:0 0 0 4px #f4c7dc77}
+.entry-err{min-height:18px;font-size:12px!important;font-weight:800;color:#d33b50;margin:4px 0 8px}
+
+/* V3 Real Duo Queue Lobby */
+.live-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7e8f1;border:1px solid #ecc9dc;border-radius:14px;padding:8px 12px;margin:8px 0 12px;font-size:11px;font-weight:800;color:#7a4f74}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#25c27b;margin-right:6px;box-shadow:0 0 0 3px #25c27b33;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.65}}
+.match-banner{background:linear-gradient(135deg,#228b5d,#2db57a);color:#fff;border-radius:14px;padding:10px 14px;margin:8px 0 12px;font-size:12px;font-weight:800;box-shadow:0 8px 20px #228b5d33}
+.match-banner.waiting{background:linear-gradient(135deg,#8d65b8,#b46ca0)}
+.roster{display:flex;flex-direction:column;gap:7px;margin:10px 0 14px;max-height:165px;overflow-y:auto;text-align:left}
+.roster-empty{background:#fff;border:1.5px dashed #e5c3d6;border-radius:14px;padding:14px;text-align:center;font-size:12px;color:#8e6d89;font-weight:700}
+.roster-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid #eed2e1;border-radius:14px;padding:9px 12px}
+.roster-row.me{border-color:#c66999;background:#fff2f7}
+.roster-left{display:flex;align-items:center;gap:9px;min-width:0}
+.roster-ava{font-size:22px;line-height:1}
+.roster-meta{min-width:0}
+.roster-name{font-size:13px;font-weight:800;color:#51405f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roster-sub{font-size:11px;color:#8b6d88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-pill{font-size:10px;font-weight:900;padding:4px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.5px}
+.status-pill.ready{background:#dcf7e9;color:#1e7a52}
+.status-pill.queued{background:#f4e6fb;color:#7a4f96}
+.note-input{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #e7bed4;background:#fff;font:600 12px 'DM Sans',sans-serif;color:var(--ink);outline:none;margin:4px 0 8px}
+.note-input:focus{border-color:#b85d8e}
+.queue-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes twinkle{to{transform:scale(1.35) rotate(20deg);opacity:.65}}@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@media(max-width:650px){.room{height:560px}.window{left:4%;width:135px;height:170px}.shelf{right:4%;width:135px}.shelf:before{font-size:19px}.picture{left:42%;width:80px;height:95px;font-size:35px}.bed{left:2%;width:43%;bottom:63px}.wardrobe{right:3%;width:150px;height:250px;bottom:65px}.gift{left:47%;font-size:38px}.rug{left:8%;width:84%}.moon{right:9%;width:55px;height:55px}.valorant{left:47%;bottom:70px;width:70px;height:58px}.quizgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- V3 Name-First Entry Gate -->
+<div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-card">
+    <p class="tinyline">MIDNIGHT DREAMHOUSE · V3</p>
+    <h2 id="entryTitle">Enter your name first ✨</h2>
+    <p>Drop your name before stepping inside so everyone in the live Duo Queue knows who's here.</p>
+    <form id="entryForm" autocomplete="off">
+      <input id="entryNameInput" class="name-input" type="text" maxlength="24" placeholder="Your name (e.g. Mayank)" required autofocus>
+      <p class="entry-err" id="entryErr"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:13px 18px;font-size:14px">ENTER DREAMHOUSE ✨</button>
+    </form>
+    <p class="muted" style="margin-top:12px">Your name is used in the real-time Duo Queue lobby.</p>
+  </div>
+</div>
+
+<header>
+  <small>A LITTLE NEW YEAR SURPRISE · V3 LIVE EDITION</small>
+  <h1>Mayank's Midnight Dreamhouse ✨</h1>
+  <p>One tiny adventure before the new year begins. Explore, play, and join the real Duo Queue. 💗</p>
+  <div class="hud">
+    <span>✦ NEW YEAR EVENT</span>
+    <button type="button" id="hudPlayerBtn" onclick="openNameGate(true)" title="Change your name">👤 PLAYER: —</button>
+    <button type="button" id="hudQueueBtn" onclick="openValorant()" title="Open real Duo Queue">⌁ DUO QUEUE: LOADING…</button>
+  </div>
+</header>
+
+<div class="wrap"><div class="room">
+  <div class="stars"></div><div class="moon"></div><div class="firework f1">✷</div><div class="firework f2">✧</div><div class="firework f3">✹</div>
+  <div class="window"></div><div class="shelf"></div><div class="picture">🥂</div><div class="clock">✨ HELLO, NEW YEAR ✨</div>
+  <div class="floor"></div><div class="bed"><div class="head"></div><div class="mattress"></div><div class="pillow"></div><div class="blanket"></div></div><div class="rug"></div><div class="plant">🪴</div>
+  <div class="gift" onclick="openGift()" title="A little surprise">🎁</div>
+  <div class="valorant" onclick="openValorant()" title="Real Duo Queue">🎮<span class="queue-pill" id="queuePill">0</span></div>
+  <div class="wardrobe" id="wardrobe" onclick="wardrobeClick()" title="Unlock the wardrobe"><div class="wardrobe-body"><div class="door"><i class="knob"></i></div><div class="door"><i class="knob"></i></div></div><div class="wardrobe-label" id="wardrobeLabel">🔒 WIN THE BIRD GAME FIRST</div></div>
+  <div class="hint">Psst… click the present for a hint, the little console for the live Duo Queue, and the wardrobe when you're ready. The bird game is optional!</div>
+  <div class="panel" id="panel"><div class="card" id="card"></div></div>
+</div></div>
+
+<script>
+const AGENT_META = {
+  Jett: { icon: '🌪️', tag: 'runs in first' },
+  Omen: { icon: '🌑', tag: 'mysterious for no reason' },
+  Phoenix: { icon: '🔥', tag: 'main character energy' },
+  Sage: { icon: '🪽', tag: 'pretends to be responsible' },
+  Reyna: { icon: '💜', tag: 'ego: 300' },
+  Gekko: { icon: '🐸', tag: 'chaos, but cute' }
+};
+
+const panel = document.getElementById('panel');
+const card = document.getElementById('card');
+const wardrobe = document.getElementById('wardrobe');
+const entryGate = document.getElementById('entryGate');
+const entryForm = document.getElementById('entryForm');
+const entryNameInput = document.getElementById('entryNameInput');
+const entryErr = document.getElementById('entryErr');
+const hudPlayerBtn = document.getElementById('hudPlayerBtn');
+const hudQueueBtn = document.getElementById('hudQueueBtn');
+const queuePill = document.getElementById('queuePill');
+
+let unlocked = false;
+let monthCorrect = false;
+let playerName = '';
+let playerId = getOrCreatePlayerId();
+let selectedAgent = localStorage.getItem('dreamhouse_v3_agent') || 'Jett';
+let queueState = { players: [], count: 0, readyCount: 0, matchReady: false };
+let queueModalOpen = false;
+let queuePollTimer = null;
+let bgPollTimer = null;
+let celebratedMatch = false;
+
+function getOrCreatePlayerId() {
+  let id = localStorage.getItem('dreamhouse_v3_pid');
+  if (!id) {
+    id = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem('dreamhouse_v3_pid', id);
+  }
+  return id;
+}
+
+function escHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function timeAgo(ts) {
+  if (!ts) return 'just now';
+  const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diff < 15) return 'just now';
+  if (diff < 60) return diff + 's ago';
+  const mins = Math.floor(diff / 60);
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins / 60);
+  return hrs + 'h ago';
+}
+
+// Pre-fill saved name (still asks user to confirm/enter first when landing on /v3)
+const savedName = localStorage.getItem('dreamhouse_v3_name') || '';
+if (savedName) {
+  entryNameInput.value = savedName;
+}
+
+function openNameGate(prefillCurrent) {
+  if (prefillCurrent && playerName) {
+    entryNameInput.value = playerName;
+  }
+  entryErr.textContent = '';
+  entryGate.classList.remove('hidden');
+  setTimeout(() => {
+    entryNameInput.focus();
+    entryNameInput.select();
+  }, 50);
+}
+
+entryForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const clean = entryNameInput.value.replace(/\s+/g, ' ').trim().slice(0, 24);
+  if (!clean) {
+    entryErr.textContent = 'Please type your name first!';
+    entryNameInput.focus();
+    return;
+  }
+  playerName = clean;
+  localStorage.setItem('dreamhouse_v3_name', playerName);
+  hudPlayerBtn.textContent = `👤 ${playerName.toUpperCase()} ✎`;
+  entryGate.classList.add('hidden');
+  refreshQueue(false);
+  if (!bgPollTimer) {
+    bgPollTimer = setInterval(() => refreshQueue(false), 10000);
+  }
+});
+
+function show(html) {
+  card.innerHTML = html;
+  panel.classList.add('show');
+}
+
+function closePanel() {
+  panel.classList.remove('show');
+  queueModalOpen = false;
+  if (queuePollTimer) {
+    clearInterval(queuePollTimer);
+    queuePollTimer = null;
+  }
+}
+
+function updateHudQueue() {
+  const c = queueState.count || 0;
+  const r = queueState.readyCount || 0;
+  if (c === 0) {
+    hudQueueBtn.textContent = '⌁ DUO QUEUE: LIVE (0)';
+    queuePill.classList.remove('show');
+  } else if (queueState.matchReady) {
+    hudQueueBtn.textContent = `⌁ DUO QUEUE: 🔥 MATCH READY (${c})`;
+    queuePill.textContent = c;
+    queuePill.classList.add('show');
+  } else {
+    hudQueueBtn.textContent = `⌁ DUO QUEUE: ${c} IN LOBBY (${r} READY)`;
+    queuePill.textContent = c;
+    queuePill.classList.add('show');
+  }
+}
+
+async function refreshQueue(renderIfOpen = true) {
+  try {
+    const res = await fetch('/api/queue', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.ok) {
+      queueState = data;
+      updateHudQueue();
+      if (renderIfOpen && queueModalOpen) {
+        renderQueueBody();
+      }
+      if (data.matchReady && !celebratedMatch && queueModalOpen) {
+        celebratedMatch = true;
+        playReadyChime();
+      } else if (!data.matchReady) {
+        celebratedMatch = false;
+      }
+    }
+  } catch (err) {
+    if (queueModalOpen) {
+      const fb = document.getElementById('agentFeedback');
+      if (fb) fb.textContent = 'Reconnecting to live queue…';
+    }
+  }
+}
+
+async function postQueue(payload) {
+  const res = await fetch('/api/queue', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Queue update failed');
+  }
+  queueState = data;
+  updateHudQueue();
+  if (queueModalOpen) renderQueueBody();
+  return data;
+}
+
+function getMeInQueue() {
+  return (queueState.players || []).find((p) => p.id === playerId) || null;
+}
+
+function openValorant() {
+  if (!playerName) {
+    openNameGate(false);
+    return;
+  }
+  queueModalOpen = true;
+  show(`
+    <p class="tinyline">REAL-TIME LOBBY · VALORANT DUO QUEUE</p>
+    <h2>🎮 Live Duo Queue</h2>
+    <div class="live-bar">
+      <span><i class="live-dot"></i>LIVE QUEUE · Signed in as <b>${escHtml(playerName)}</b></span>
+      <span id="lobbyCountLabel">${queueState.count || 0} in lobby</span>
+    </div>
+    <div id="matchBannerSlot"></div>
+    <div class="roster" id="queueRoster">
+      <div class="roster-empty">Loading live lobby…</div>
+    </div>
+    <div class="agentgrid" id="agentGrid">
+      ${Object.entries(AGENT_META).map(([name, m]) => `
+        <button type="button" class="agent ${selectedAgent === name ? 'selected' : ''}" data-agent="${name}" onclick="chooseAgent(this,'${name}')">
+          <b>${m.icon}</b>${name}<small>${m.tag}</small>
+        </button>
+      `).join('')}
+    </div>
+    <input id="queueNoteInput" class="note-input" type="text" maxlength="60" placeholder="Optional lobby note (e.g. On mic, ready to carry)">
+    <p class="feedback" id="agentFeedback">Pick your agent and join the real queue, ${escHtml(playerName)}.</p>
+    <div class="queue-actions" id="queueActions"></div>
+    <div style="margin-top:8px">
+      <button class="btn" onclick="showQuiz()">BACK TO THE SECRET 🔐</button>
+      <button class="btn" onclick="closePanel()">Close</button>
+    </div>
+  `);
+  renderQueueBody();
+  refreshQueue(true);
+  if (queuePollTimer) clearInterval(queuePollTimer);
+  queuePollTimer = setInterval(() => refreshQueue(true), 2500);
+}
+
+function renderQueueBody() {
+  const rosterEl = document.getElementById('queueRoster');
+  const actionsEl = document.getElementById('queueActions');
+  const bannerEl = document.getElementById('matchBannerSlot');
+  const countEl = document.getElementById('lobbyCountLabel');
+  if (!rosterEl || !actionsEl) return;
+
+  const players = queueState.players || [];
+  const me = getMeInQueue();
+  if (me && me.agent) {
+    selectedAgent = me.agent;
+    document.querySelectorAll('#agentGrid .agent').forEach((btn) => {
+      btn.classList.toggle('selected', btn.dataset.agent === selectedAgent);
+    });
+  }
+
+  if (countEl) {
+    countEl.textContent = `${players.length} in lobby · ${queueState.readyCount || 0} ready`;
+  }
+
+  if (bannerEl) {
+    if (queueState.matchReady) {
+      const readyNames = players.filter((p) => p.ready).map((p) => escHtml(p.name)).join(' & ');
+      bannerEl.innerHTML = `<div class="match-banner">🔥 DUO MATCH READY! ${readyNames} locked in!</div>`;
+    } else if (players.length >= 2) {
+      bannerEl.innerHTML = `<div class="match-banner waiting">⚡ ${players.length} players in lobby — hit Ready Up to lock the duo!</div>`;
+    } else {
+      bannerEl.innerHTML = '';
+    }
+  }
+
+  if (players.length === 0) {
+    rosterEl.innerHTML = `<div class="roster-empty">Nobody in the queue yet — be the first to hop in, ${escHtml(playerName)}! 🎮</div>`;
+  } else {
+    rosterEl.innerHTML = players.map((p) => {
+      const isMe = p.id === playerId;
+      const meta = AGENT_META[p.agent] || { icon: '🎮' };
+      const notePart = p.note ? ` · "${escHtml(p.note)}"` : '';
+      return `
+        <div class="roster-row ${isMe ? 'me' : ''}">
+          <div class="roster-left">
+            <span class="roster-ava">${meta.icon}</span>
+            <div class="roster-meta">
+              <div class="roster-name">${escHtml(p.name)}${isMe ? ' <small style="color:#a95786">(you)</small>' : ''}</div>
+              <div class="roster-sub">${escHtml(p.agent)}${notePart} · ${timeAgo(p.joinedAt)}</div>
+            </div>
+          </div>
+          <span class="status-pill ${p.ready ? 'ready' : 'queued'}">${p.ready ? '✅ READY' : '⏳ IN QUEUE'}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (!me) {
+    actionsEl.innerHTML = `
+      <button type="button" class="btn btn-primary" onclick="joinQueue(false)">JOIN DUO QUEUE 🎮</button>
+      <button type="button" class="btn btn-ready" onclick="joinQueue(true)">JOIN &amp; READY UP ⚡</button>
+    `;
+  } else {
+    actionsEl.innerHTML = `
+      <button type="button" class="btn ${me.ready ? '' : 'btn-ready'}" onclick="toggleReady()">
+        ${me.ready ? '⏳ SET NOT READY' : '✅ READY UP'}
+      </button>
+      <button type="button" class="btn btn-danger" onclick="leaveQueue()">LEAVE QUEUE</button>
+    `;
+  }
+}
+
+async function chooseAgent(el, name) {
+  selectedAgent = name;
+  localStorage.setItem('dreamhouse_v3_agent', name);
+  document.querySelectorAll('#agentGrid .agent').forEach((x) => x.classList.remove('selected'));
+  el.classList.add('selected');
+  const fb = document.getElementById('agentFeedback');
+  const me = getMeInQueue();
+  if (me) {
+    if (fb) fb.textContent = `Switching to ${name}…`;
+    try {
+      await postQueue({ action: 'agent', playerId, agent: name });
+      if (fb) fb.textContent = `${name} locked in for ${playerName}!`;
+    } catch (err) {
+      if (fb) fb.textContent = err.message;
+    }
+  } else if (fb) {
+    fb.textContent = `${name} selected. Hit Join Duo Queue to enter the live lobby!`;
+  }
+}
+
+async function joinQueue(startReady) {
+  const fb = document.getElementById('agentFeedback');
+  const noteInput = document.getElementById('queueNoteInput');
+  const note = noteInput ? noteInput.value.trim() : '';
+  if (fb) fb.textContent = 'Joining live queue…';
+  try {
+    await postQueue({
+      action: 'join',
+      playerId,
+      name: playerName,
+      agent: selectedAgent,
+      note,
+      ready: Boolean(startReady),
+    });
+    if (fb) fb.textContent = startReady
+      ? `${playerName} joined as ${selectedAgent} and is READY! 🔥`
+      : `${playerName} joined the live Duo Queue as ${selectedAgent}! 🎮`;
+  } catch (err) {
+    if (fb) fb.textContent = err.message;
+  }
+}
+
+async function toggleReady() {
+  const fb = document.getElementById('agentFeedback');
+  const me = getMeInQueue();
+  if (!me) return;
+  const nextReady = !me.ready;
+  if (fb) fb.textContent = nextReady ? 'Readying up…' : 'Updating status…';
+  try {
+    await postQueue({ action: 'ready', playerId, ready: nextReady });
+    if (fb) fb.textContent = nextReady ? 'You are READY! Waiting on your duo. ✅' : 'Status set to waiting. ⏳';
+  } catch (err) {
+    if (fb) fb.textContent = err.message;
+  }
+}
+
+async function leaveQueue() {
+  const fb = document.getElementById('agentFeedback');
+  if (fb) fb.textContent = 'Leaving queue…';
+  try {
+    await postQueue({ action: 'leave', playerId });
+    if (fb) fb.textContent = 'You left the Duo Queue.';
+  } catch (err) {
+    if (fb) fb.textContent = err.message;
+  }
+}
+
+function playReadyChime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, ac.currentTime + i * 0.09);
+      gain.gain.setValueAtTime(0.12, ac.currentTime + i * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.09 + 0.25);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(ac.currentTime + i * 0.09);
+      osc.stop(ac.currentTime + i * 0.09 + 0.28);
+    });
+    setTimeout(() => ac.close(), 700);
+  } catch (e) {}
+}
+
+// Original Dreamhouse Interactions (preserved verbatim)
+function wardrobeClick() {
+  if (!unlocked) {
+    show(`<h2>🔒 A tiny locked secret</h2><p>The wardrobe is being dramatic. Apparently, you have to help a little bird fly through the New Year night and reach the door first.</p><button class="btn" onclick="startGame()">START THE MINI-GAME 🐤</button><p class="muted">Tap / click / press SPACE to flap. Avoid the pillars. Reach the golden door!</p><button class="btn" onclick="closePanel()">Not now</button>`);
+  } else {
+    wardrobe.classList.add('open');
+    showQuiz();
+  }
+}
+
+function showQuiz() {
+  queueModalOpen = false;
+  if (queuePollTimer) { clearInterval(queuePollTimer); queuePollTimer = null; }
+  monthCorrect = false;
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  show(`<p class="tinyline">BONUS ROUND · MEMORY CHECK</p><h2>🕵️ A very important question</h2><p>In which month did your <b>very, very best friend</b> call me all those cute little names? 🥰</p><p class="muted">(You know… the one who was being exceptionally sweet. Definitely not calling me a bitch. Obviously.)</p><div class="quizgrid">${months.map(m => `<button class="month" onclick="pickMonth(this,'${m}')">${m}</button>`).join('')}</div><p id="quizFeedback" class="feedback">Choose wisely. Your reputation is on the line.</p><button class="btn" onclick="showLetter()">I HAVE COMPLETED MY INVESTIGATION →</button><p class="muted">No pressure. Just a tiny test of that legendary memory.</p>`);
+}
+
+function pickMonth(el, month) {
+  document.querySelectorAll('.month').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  const feedback = document.getElementById('quizFeedback');
+  if (month === 'February') {
+    monthCorrect = true;
+    feedback.textContent = 'CORRECT. FEBRUARY. The court recognises your memory. Case closed. 💅💗';
+    feedback.style.color = '#25865f';
+  } else {
+    monthCorrect = false;
+    feedback.textContent = 'WRONG. VERY WRONG. PLEASE REVIEW YOUR MEMORY. 😡';
+    feedback.style.color = '#d33b50';
+    angryEmojiRain();
+    playBuzzer();
+  }
+}
+
+function angryEmojiRain() {
+  const rain = document.createElement('div');
+  rain.className = 'angry-rain';
+  document.body.appendChild(rain);
+  const faces = ['😡','🤬','😤','💢','🙄'];
+  for (let i = 0; i < 34; i++) {
+    const e = document.createElement('span');
+    e.textContent = faces[Math.floor(Math.random() * faces.length)];
+    e.style.left = (Math.random() * 100) + '%';
+    e.style.animationDelay = (Math.random() * .8) + 's';
+    e.style.fontSize = (24 + Math.random() * 24) + 'px';
+    rain.appendChild(e);
+  }
+  setTimeout(() => rain.remove(), 3600);
+}
+
+function playBuzzer() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(145, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(65, ac.currentTime + .42);
+    gain.gain.setValueAtTime(.16, ac.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .48);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + .5);
+    osc.onended = () => ac.close();
+  } catch (e) {}
+}
+
+function showLetter() {
+  if (!monthCorrect) {
+    const f = document.getElementById('quizFeedback');
+    if (f) f.textContent = 'NOPE. FEBRUARY FIRST. I BELIEVE IN YOU. 😤';
+    playBuzzer();
+    angryEmojiRain();
+    return;
+  }
+  show(`<p class="tinyline">THE ACTUAL NEW YEAR REWARD</p><h2>💌 Your little New Year note</h2><p class="letter">Happy New Year, Mayank!<br><br>I genuinely don't know how you manage to be this annoying so consistently. You annoy me, frustrate me, act like a simp, and sometimes seem to have absolutely no idea what to say. Honestly, it's a talent.<br><br>Most days you're a headache. Some days you're actually quite fun (don't let that go to your head). But jokes aside, I'm really happy I get to share another year with you. Here's to more ridiculous conversations, unnecessary arguments, random laughs, and all the little moments in between.<br><br>I hope this year is kind to you, brings you good things, and gives you plenty of reasons to be happy. Please remain at least 12% less annoying this year. I know, ambitious.<br><br>Happy New Year, you absolute menace. 🥂💗</p><p>— from your favourite nuisance</p><button class="btn" onclick="celebrate()">🎆 LET'S CELEBRATE</button><button class="btn" onclick="openValorant()">ONE LAST DUO QUEUE? 🎮</button><button class="btn" onclick="closePanel()">Close</button>`);
+}
+
+function openGift() {
+  show(`<h2>A tiny New Year parcel 🎁</h2><p>Inside: unlimited good luck, a suspicious amount of happiness, excellent memories, and a gentle reminder to stop being such a simp.</p><p>Also, there's a secret waiting in the wardrobe. 🐤</p><button class="btn" onclick="closePanel()">Got it!</button>`);
+}
+
+function startGame() {
+  show(`<h2>🐤 The Midnight Bird Dash</h2><p class="gameinfo">Help this little bird fly through the pillars and reach the golden door. Tap, click or press SPACE to flap. The gaps are extra generous — and there's a skip button if the bird is not your calling!</p><div class="gamebox"><canvas id="game" width="460" height="300"></canvas></div><p class="feedback" id="status">Ready when you are!</p><button class="btn" id="play" onclick="begin()">START / TRY AGAIN</button><button class="btn" onclick="skipGame()">I AM JUST HERE FOR THE SURPRISE 😭</button><button class="btn" onclick="closePanel()">Exit game</button>`);
+  setupGame();
+}
+
+let game = null, raf = null;
+function setupGame() {
+  const c = document.getElementById('game');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  game = { c, ctx, bird: { x: 75, y: 145, vy: 0 }, pipes: [], frame: 0, score: 0, running: false, dead: false, won: false };
+  drawGame();
+  c.onclick = flap;
+  window.onkeydown = (e) => {
+    if (e.code === 'Space' && panel.classList.contains('show') && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      flap();
+    }
+  };
+}
+
+function skipGame() {
+  unlocked = true;
+  document.getElementById('wardrobeLabel').textContent = '✨ CLICK TO OPEN ✨';
+  show(`<h2>🐤 The bird has been promoted</h2><p>It has decided that your gaming skills are not relevant to this friendship and has opened the wardrobe anyway. Noob protection activated. 💗</p><button class="btn" onclick="closePanel();wardrobeClick()">UNLOCK MY SURPRISE ✨</button>`);
+}
+
+function begin() {
+  if (!game) return;
+  cancelAnimationFrame(raf);
+  game.bird = { x: 75, y: 145, vy: 0 };
+  game.pipes = [];
+  game.frame = 0;
+  game.score = 0;
+  game.running = true;
+  game.dead = false;
+  game.won = false;
+  document.getElementById('status').textContent = 'Flap, little bird!';
+  tick();
+}
+
+function flap() {
+  if (!game || !game.running) return;
+  game.bird.vy = -5.4;
+}
+
+function tick() {
+  if (!game || !game.running) return;
+  let g = game; g.frame++; let b = g.bird; b.vy += .22; b.y += b.vy;
+  if (g.frame % 125 === 1) g.pipes.push({ x: 480, gap: 142, mid: 78 + Math.random() * 135, passed: false });
+  g.pipes.forEach(p => {
+    p.x -= 1.85;
+    let top = p.mid - p.gap / 2, bot = p.mid + p.gap / 2;
+    if (b.x + 13 > p.x && b.x - 13 < p.x + 48 && (b.y - 11 < top || b.y + 11 > bot)) g.dead = true;
+    if (!p.passed && p.x + 48 < b.x) { p.passed = true; g.score++; }
+  });
+  g.pipes = g.pipes.filter(p => p.x > -60);
+  if (b.y < 8 || b.y > 292) g.dead = true;
+  if (g.score >= 5) {
+    g.won = true; g.running = false; drawGame();
+    document.getElementById('status').textContent = 'YOU DID IT! The door is yours! 🎉';
+    document.getElementById('play').textContent = 'PLAY AGAIN';
+    unlocked = true;
+    document.getElementById('wardrobeLabel').textContent = '✨ CLICK TO OPEN ✨';
+    return;
+  }
+  if (g.dead) {
+    g.running = false; drawGame();
+    document.getElementById('status').textContent = 'Oops! One more try, Mayank. You’ve got this. 💗';
+    document.getElementById('play').textContent = 'TRY AGAIN';
+    return;
+  }
+  drawGame();
+  raf = requestAnimationFrame(tick);
+}
+
+function drawGame() {
+  if (!game) return;
+  let { ctx: c, bird: b, pipes } = game;
+  c.clearRect(0, 0, 460, 300);
+  let grad = c.createLinearGradient(0, 0, 0, 300);
+  grad.addColorStop(0, '#27365f'); grad.addColorStop(1, '#c49abd');
+  c.fillStyle = grad; c.fillRect(0, 0, 460, 300);
+  c.fillStyle = '#fff2c5'; c.beginPath(); c.arc(385, 52, 22, 0, 7); c.fill();
+  for (let i = 0; i < 30; i++) { c.fillStyle = '#fff'; c.globalAlpha = .35 + (i % 3) * .2; c.fillRect((i * 73) % 460, (i * 47) % 245, 2, 2); }
+  c.globalAlpha = 1;
+  pipes.forEach(p => {
+    let top = p.mid - p.gap / 2, bot = p.mid + p.gap / 2;
+    c.fillStyle = '#b4dfc5'; c.fillRect(p.x, 0, 48, top); c.fillRect(p.x, bot, 48, 300 - bot);
+    c.fillStyle = '#e0f4dc'; c.fillRect(p.x - 5, top - 10, 58, 10); c.fillRect(p.x - 5, bot, 58, 10);
+  });
+  c.fillStyle = '#ffdc91'; c.fillRect(425, 215, 25, 60); c.fillStyle = '#fff0bf'; c.fillRect(430, 220, 15, 55); c.fillStyle = '#b8799b'; c.beginPath(); c.arc(441, 250, 2, 0, 7); c.fill();
+  c.font = '25px sans-serif'; c.textAlign = 'center'; c.fillText('🐤', b.x, b.y + 9);
+  c.fillStyle = 'white'; c.font = 'bold 13px sans-serif'; c.textAlign = 'left'; c.fillText('DOORS REACHED: ' + game.score + '/5', 14, 22);
+  if (!game.running && !game.dead && !game.won) { c.fillStyle = '#fff'; c.font = 'bold 17px sans-serif'; c.textAlign = 'center'; c.fillText('READY FOR TAKE-OFF?', 230, 160); }
+  if (game.dead) { c.fillStyle = '#fff'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText('OOPS! 🪽', 230, 155); }
+  if (game.won) { c.fillStyle = '#fff'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText('YOU MADE IT! ✨', 230, 155); }
+}
+
+function celebrate() {
+  closePanel();
+  for (let i = 0; i < 95; i++) {
+    let s = document.createElement('span');
+    s.textContent = ['💗','✨','🎆','⭐','🥂','🎉'][Math.floor(Math.random() * 6)];
+    s.style.cssText = `position:fixed;left:${Math.random() * 100}vw;top:-30px;font-size:${16 + Math.random() * 24}px;z-index:99;pointer-events:none;transition:transform ${2 + Math.random() * 2}s linear,opacity 3s`;
+    document.body.appendChild(s);
+    requestAnimationFrame(() => {
+      s.style.transform = `translate(${(Math.random() - .5) * 180}px,${innerHeight + 80}px) rotate(${Math.random() * 700}deg)`;
+      s.style.opacity = 0;
+    });
+    setTimeout(() => s.remove(), 4500);
+  }
+}
+
+panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
+</script>
+</body>
+</html>
